@@ -1,6 +1,6 @@
-import CountUp from "react-countup";
-import { useInView } from "react-intersection-observer";
-import { useState, useEffect } from "react";
+import CountUp from 'react-countup';
+import { useInView } from 'react-intersection-observer';
+import { useState, useEffect } from 'react';
 
 export default function ImpactSection() {
   const [hasViewed, setHasViewed] = useState(false);
@@ -26,22 +26,22 @@ export default function ImpactSection() {
           </h2>
           <p className="text-xl lg:text-2xl leading-[180%] font-[300]">
             Ubuntu Capital Microfinance is driving financial inclusion across
-            Ghana by empowering over 45,000 clients in 8 regions with access to
-            ethical and reliable financial services. With over GHS 120 million
-            disbursed in microloans—primarily to women, youth, and small
-            businesses—we’re fueling local enterprise and community resilience.
-            Our digital platforms have enabled 250,000+ mobile transactions,
-            while our financial literacy programs are helping thousands build
-            lasting financial habits. Every number tells a story of progress,
-            purpose, and people.
+            Ghana by empowering over 8,500 clients with access to ethical and
+            reliable financial services. With over GHS 120 million disbursed in
+            microloans—primarily to women, youth, and small businesses—we’re
+            fueling local enterprise and community resilience. Our digital
+            platforms have enabled 250,000+ mobile transactions, while our
+            financial literacy programs are helping thousands build lasting
+            financial habits. Every number tells a story of progress, purpose,
+            and people.
           </p>
 
           {/* Stats with animated counters */}
           <div className="w-full mt-4 md:mt-6 lg:mt-8 mx-auto grid grid-cols-2 lg:grid-cols-4 gap-x-12 md:gap-x-16 gap-y-8">
             <StatItem
-              value={100}
+              value={8.5}
               suffix="K"
-              label="Customer"
+              label="Customers"
               hasViewed={hasViewed}
             />
             <StatItem
@@ -51,15 +51,15 @@ export default function ImpactSection() {
               hasViewed={hasViewed}
             />
             <StatItem
-              value={40}
+              value={30}
               suffix="%"
               label="Yearly growth"
               hasViewed={hasViewed}
             />
             <StatItem
-              value={300}
-              suffix="B"
-              label="Current Money Managed"
+              value={120}
+              suffix="M"
+              label="Disbursed Loans"
               hasViewed={hasViewed}
             />
           </div>
@@ -84,9 +84,15 @@ function StatItem({
     <div>
       <h3 className="text-5xl sm:text-6xl md:text-[5rem] text-[#225EA6] font-[500]">
         {hasViewed ? (
-          <CountUp end={value} duration={2.5} suffix={suffix} />
+          <CountUp
+            start={0}
+            end={value}
+            duration={2.5}
+            suffix={suffix}
+            decimals={label == 'Customer' ? 1 : undefined}
+          />
         ) : (
-          "0"
+          '0'
         )}
       </h3>
       <p className="text-base lg:text-lg text-[#929292]">{label}</p>
